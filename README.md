@@ -11,7 +11,7 @@ A production dbt pipeline on **Databricks** over 843,097 raw job-posting scrapes
 - Tracks a year of salary history with SCD2 snapshots — 504,591 version rows
 - Loads incrementally and runs itself on a scheduled Databricks Job — no tokens anywhere
 
-> **v2 of this pipeline** — [v1](../project_1/) built the foundations on DuckDB + GitHub Actions. v2 moves the same dataset to a real warehouse: Databricks, SCD2 history, incremental loads, a scheduled job.
+> **v2 of this pipeline** — [v1](https://github.com/ZR1379/dbt-duckdb-pipeline) built the foundations on DuckDB + GitHub Actions. v2 moves the same dataset to a real warehouse: Databricks, SCD2 history, incremental loads, a scheduled job.
 
 | What I Built | How I Implemented | Where to Look |
 | --- | --- | --- |
@@ -62,15 +62,6 @@ And the dbt features doing the work:
 
 Any BI tool connects straight to the warehouse — SQL editor, Excel, Power BI, and Tableau all query the `prod` catalog directly.
 
----
-
-## 📸 Snapshots
-
-The marts keep each job's **latest** scrape — the snapshot table keeps **every version**, SCD2 over 13 watched columns:
-
-- **504,591** version rows across **491,140** jobs — **10,187** jobs with real change history
-- **2,756** postings changed their salary between scrapes
-- Analyses on top: [`top_posting_editors.sql`](analytics/analyses/top_posting_editors.sql) (Meta edits the most postings — 415) and [`salary_swings.sql`](analytics/analyses/salary_swings.sql) (a posting that went $60K → $1,000,000 — snapshots catch typos mid-edit)
 
 ---
 
@@ -78,7 +69,7 @@ The marts keep each job's **latest** scrape — the snapshot table keeps **every
 
 Structure, tests, and column descriptions were written along the way — the docs site is a rendering of work already done:
 
-**→ [ZR1379.github.io/dbt_Analytics_Engineering_Course/project2/](https://zr1379.github.io/dbt-databricks-pipeline/)**
+**→ [zr1379.github.io/dbt-databricks-pipeline](https://zr1379.github.io/dbt-databricks-pipeline/)**
 
 The site shows:
 
